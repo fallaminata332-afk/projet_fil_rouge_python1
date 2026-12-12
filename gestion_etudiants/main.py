@@ -26,3 +26,26 @@ else:
     print(f"Age       : {age} ans")
     print(f"Filière   : {filiere}")
     print("==================")
+
+    # Partie 2 : menu interactif (provisoire)
+choix = ""
+while choix != "7":
+    print("========================================")
+    print("       GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("========================================")
+    choix = input("Votre choix : ")
+
+    if choix in ("1", "2", "3", "4", "5", "6"):
+        print("Fonctionnalité à venir...")
+    elif choix == "7":
+        print("Au revoir !")
+    else:
+        print("Choix invalide, entrez un nombre entre 1 et 7.")
