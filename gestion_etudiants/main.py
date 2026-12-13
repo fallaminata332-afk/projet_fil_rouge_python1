@@ -8,6 +8,10 @@ matricules_existants = "ETU001 ETU002 ETU003"
 FILIERES = ("GELO", "SRT", "DevWeb")
 
 print("=== ENREGISTREMENT D'UN ETUDIANT ===")
+print("Filières disponibles :")
+for fil in FILIERES:
+    print("-", fil)
+print("Nombre de filières :", len(FILIERES))
 matricule = input("Matricule : ").upper()
 nom = input("Nom : ").upper()
 prenom = input("Prénom : ").capitalize()
