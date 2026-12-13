@@ -58,6 +58,8 @@ etudiants.extend([
 print("Liste des étudiants :")
 for e in etudiants:
     print(e["matricule"], e["nom"], e["prenom"], e["age"], e["filiere"])
+    # c) Nombre total d'étudiants
+print("Nombre total d'étudiants :", len(etudiants))
 # Partie 2 : menu interactif (provisoire)
 choix = ""
 while choix != "7":
