@@ -1,9 +1,11 @@
-
 # Projet fil rouge Python - Gestion des étudiants
 # Partie 1 : types de base, variables, opérateurs, entrées/sorties, conditions
 
 # Matricules déjà existants (provisoire, on utilisera une liste plus tard)
 matricules_existants = "ETU001 ETU002 ETU003"
+
+# Partie 4 : tuple des filières
+FILIERES = ("GELO", "SRT", "DevWeb")
 
 print("=== ENREGISTREMENT D'UN ETUDIANT ===")
 matricule = input("Matricule : ").upper()
@@ -17,6 +19,7 @@ if age < 16:
 elif matricule in matricules_existants.split():
     print("Erreur : ce matricule existe déjà.")
 else:
+    # Partie 3 : dictionnaire
     etudiant = {
         "matricule": matricule,
         "nom": nom,
@@ -34,7 +37,7 @@ else:
     print(f"Filière   : {etudiant['filiere']}")
     print("==================")
 
-    # Partie 2 : menu interactif (provisoire)
+# Partie 2 : menu interactif (provisoire)
 choix = ""
 while choix != "7":
     print("========================================")
