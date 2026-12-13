@@ -7,6 +7,8 @@ matricules_existants = "ETU001 ETU002 ETU003"
 # Partie 4 : tuple des filières
 FILIERES = ("GELO", "SRT", "DevWeb")
 
+# Partie 5 : liste des étudiants
+etudiants = []
 print("=== ENREGISTREMENT D'UN ETUDIANT ===")
 print("Filières disponibles :")
 for fil in FILIERES:
@@ -35,6 +37,7 @@ else:
         "age": age,
         "filiere": filiere
     }
+        etudiants.append(etudiant)
     print("Etudiant enregistré avec succès !")
     print()
     print("===== RESUME =====")
