@@ -18,11 +18,15 @@ prenom = input("Prénom : ").capitalize()
 age = int(input("Age : "))
 filiere = input("Filière : ")
 
+python
 if age < 16:
     print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+elif filiere not in FILIERES:
+    print("Erreur : filière inconnue. Choisissez parmi GELO, SRT ou DevWeb.")
 elif matricule in matricules_existants.split():
     print("Erreur : ce matricule existe déjà.")
 else:
+
     # Partie 3 : dictionnaire
     etudiant = {
         "matricule": matricule,
