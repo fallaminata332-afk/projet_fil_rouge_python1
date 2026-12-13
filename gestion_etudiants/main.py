@@ -54,6 +54,10 @@ etudiants.extend([
     {"matricule": "ETU002", "nom": "SARR", "prenom": "Fatou", "age": 19, "filiere": "SRT"},
     {"matricule": "ETU003", "nom": "FALL", "prenom": "Moussa", "age": 22, "filiere": "DevWeb"}
 ])
+# b) Afficher la liste complète
+print("Liste des étudiants :")
+for e in etudiants:
+    print(e["matricule"], e["nom"], e["prenom"], e["age"], e["filiere"])
 # Partie 2 : menu interactif (provisoire)
 choix = ""
 while choix != "7":
