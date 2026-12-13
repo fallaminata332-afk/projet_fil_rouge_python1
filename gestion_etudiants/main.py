@@ -17,14 +17,21 @@ if age < 16:
 elif matricule in matricules_existants.split():
     print("Erreur : ce matricule existe déjà.")
 else:
+    etudiant = {
+        "matricule": matricule,
+        "nom": nom,
+        "prenom": prenom,
+        "age": age,
+        "filiere": filiere
+    }
     print("Etudiant enregistré avec succès !")
     print()
     print("===== RESUME =====")
-    print(f"Matricule : {matricule}")
-    print(f"Nom       : {nom}")
-    print(f"Prénom    : {prenom}")
-    print(f"Age       : {age} ans")
-    print(f"Filière   : {filiere}")
+    print(f"Matricule : {etudiant['matricule']}")
+    print(f"Nom       : {etudiant['nom']}")
+    print(f"Prénom    : {etudiant['prenom']}")
+    print(f"Age       : {etudiant['age']} ans")
+    print(f"Filière   : {etudiant['filiere']}")
     print("==================")
 
     # Partie 2 : menu interactif (provisoire)
