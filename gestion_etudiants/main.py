@@ -47,7 +47,13 @@ else:
     print(f"Age       : {etudiant['age']} ans")
     print(f"Filière   : {etudiant['filiere']}")
     print("==================")
-
+# Partie 5 - Tâche 11 : tests avec des données d'exemple
+# a) Ajouter plusieurs étudiants
+etudiants.extend([
+    {"matricule": "ETU001", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO"},
+    {"matricule": "ETU002", "nom": "SARR", "prenom": "Fatou", "age": 19, "filiere": "SRT"},
+    {"matricule": "ETU003", "nom": "FALL", "prenom": "Moussa", "age": 22, "filiere": "DevWeb"}
+])
 # Partie 2 : menu interactif (provisoire)
 choix = ""
 while choix != "7":
