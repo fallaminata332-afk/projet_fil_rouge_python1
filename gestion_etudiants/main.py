@@ -170,3 +170,4 @@ while choix != "7":
         print("Au revoir !")
     else:
         print("Choix invalide, entrez un nombre entre 1 et 7.")
+        
