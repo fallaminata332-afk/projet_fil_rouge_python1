@@ -1,7 +1,6 @@
 # Projet fil rouge Python - Gestion des étudiants
-# Partie 1 : types de base, variables, opérateurs, entrées/sorties, conditions
 
-# Matricules déjà existants (provisoire, on utilisera une liste plus tard)
+# ===== Données de départ =====
 matricules_existants = "ETU001 ETU002 ETU003"
 
 # Partie 4 : tuple des filières
@@ -9,18 +8,20 @@ FILIERES = ("GELO", "SRT", "DevWeb")
 
 # Partie 5 : liste des étudiants
 etudiants = []
+
+# ===== Parties 1, 3, 4, 5 : saisie d'un étudiant =====
 print("=== ENREGISTREMENT D'UN ETUDIANT ===")
 print("Filières disponibles :")
 for fil in FILIERES:
     print("-", fil)
 print("Nombre de filières :", len(FILIERES))
+
 matricule = input("Matricule : ").upper()
 nom = input("Nom : ").upper()
 prenom = input("Prénom : ").capitalize()
 age = int(input("Age : "))
 filiere = input("Filière : ")
 
-python
 if age < 16:
     print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
 elif filiere not in FILIERES:
@@ -28,7 +29,6 @@ elif filiere not in FILIERES:
 elif matricule in matricules_existants.split():
     print("Erreur : ce matricule existe déjà.")
 else:
-
     # Partie 3 : dictionnaire
     etudiant = {
         "matricule": matricule,
@@ -37,7 +37,7 @@ else:
         "age": age,
         "filiere": filiere
     }
-        etudiants.append(etudiant)
+    etudiants.append(etudiant)
     print("Etudiant enregistré avec succès !")
     print()
     print("===== RESUME =====")
@@ -47,20 +47,108 @@ else:
     print(f"Age       : {etudiant['age']} ans")
     print(f"Filière   : {etudiant['filiere']}")
     print("==================")
-# Partie 5 - Tâche 11 : tests avec des données d'exemple
+
+# ===== Partie 5 - Tâche 11 : tests avec des données d'exemple =====
 # a) Ajouter plusieurs étudiants
 etudiants.extend([
     {"matricule": "ETU001", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO"},
     {"matricule": "ETU002", "nom": "SARR", "prenom": "Fatou", "age": 19, "filiere": "SRT"},
     {"matricule": "ETU003", "nom": "FALL", "prenom": "Moussa", "age": 22, "filiere": "DevWeb"}
 ])
+
 # b) Afficher la liste complète
 print("Liste des étudiants :")
 for e in etudiants:
     print(e["matricule"], e["nom"], e["prenom"], e["age"], e["filiere"])
-    # c) Nombre total d'étudiants
+
+# c) Nombre total d'étudiants
 print("Nombre total d'étudiants :", len(etudiants))
-# Partie 2 : menu interactif (provisoire)
+
+# d) Rechercher un étudiant à partir de son matricule
+matricule_cherche = "ETU002"
+trouve = None
+for e in etudiants:
+    if e["matricule"] == matricule_cherche:
+        trouve = e
+if trouve is not None:
+    print("Trouvé :", trouve["nom"], trouve["prenom"])
+else:
+    print("Aucun étudiant avec ce matricule.")
+
+# e) Afficher un étudiant à partir de son indice
+indice = 1
+print("Étudiant à l'indice", indice, ":", etudiants[indice]["nom"], etudiants[indice]["prenom"])
+
+# f) Vérifier si un étudiant appartient à la liste
+candidat = {"matricule": "ETU001", "nom": "DIOP", "prenom": "Ali", "age": 20, "filiere": "GELO"}
+if candidat in etudiants:
+    print("Cet étudiant est dans la liste.")
+else:
+    print("Cet étudiant n'est pas dans la liste.")
+
+# g) Trier les étudiants selon un critère (sans lambda)
+critere = "nom"
+for i in range(len(etudiants)):
+    for j in range(i + 1, len(etudiants)):
+        if etudiants[j][critere] < etudiants[i][critere]:
+            temp = etudiants[i]
+            etudiants[i] = etudiants[j]
+            etudiants[j] = temp
+print("Étudiants triés par", critere, ":")
+for e in etudiants:
+    print(e["matricule"], e["nom"], e["prenom"], e["age"])
+
+# ===== Partie 6 - Tâche 12 : notes et moyenne =====
+matricule_notes = "ETU001"
+print("=== SAISIE DES NOTES de", matricule_notes, "===")
+note_python = float(input("Note de Python : "))
+note_maths = float(input("Note de Mathématiques : "))
+note_anglais = float(input("Note d'Anglais : "))
+
+if 0 <= note_python <= 20 and 0 <= note_maths <= 20 and 0 <= note_anglais <= 20:
+    print("Notes valides.")
+    notes = {
+        "Python": note_python,
+        "Mathématiques": note_maths,
+        "Anglais": note_anglais
+    }
+    for e in etudiants:
+        if e["matricule"] == matricule_notes:
+            e["notes"] = notes
+    moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
+    print("Moyenne :", round(moyenne, 2))
+    for e in etudiants:
+        if e["matricule"] == matricule_notes:
+            e["moyenne"] = moyenne
+else:
+    print("Erreur : chaque note doit être comprise entre 0 et 20.")
+
+# ===== Partie 7 - Tâche 13 : bulletin de notes =====
+matricule_bulletin = "ETU001"
+for e in etudiants:
+    if e["matricule"] == matricule_bulletin:
+        if "notes" in e:
+            print("==================================")
+            print("         BULLETIN DE NOTES")
+            print("==================================")
+            print("Matricule :", e["matricule"])
+            print("Nom       :", e["nom"])
+            print("Prénom    :", e["prenom"])
+            print("Matières          Notes")
+            print("----------------------------------")
+            for matiere in e["notes"]:
+                print(matiere, "      ", e["notes"][matiere])
+            print("----------------------------------")
+            print("Moyenne générale :", round(e["moyenne"], 2))
+            if e["moyenne"] >= 10:
+                print("Décision : ADMIS")
+            else:
+                print("Décision : AJOURNE")
+            print("==================================")
+        else:
+            print("Cet étudiant n'a pas encore de notes.")
+
+# ===== Partie 2 : menu interactif (provisoire) =====
 choix = ""
 while choix != "7":
     print("========================================")
