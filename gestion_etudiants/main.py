@@ -147,8 +147,52 @@ for e in etudiants:
             print("==================================")
         else:
             print("Cet étudiant n'a pas encore de notes.")
+# ===== Partie 8 - Tâche 14 : statistiques de la classe =====
+# Données d'exemple : notes de deux autres étudiants
+for e in etudiants:
+    if e["matricule"] == "ETU002":
+        e["notes"] = {"Python": 17, "Mathématiques": 18, "Anglais": 16}
+        e["moyenne"] = (17 + 18 + 16) / 3
+    if e["matricule"] == "ETU003":
+        e["notes"] = {"Python": 6, "Mathématiques": 8, "Anglais": 9}
+        e["moyenne"] = (6 + 8 + 9) / 3
 
-# ===== Partie 2 : menu interactif (provisoire) =====
+# Calcul des compteurs
+moyennes = []
+admis = 0
+ajournes = 0
+for e in etudiants:
+    if "moyenne" in e:
+        moyennes.append(e["moyenne"])
+        if e["moyenne"] >= 10:
+            admis += 1
+        else:
+            ajournes += 1
+
+# Affichage
+print("==================================")
+print("     STATISTIQUES DE LA CLASSE")
+print("==================================")
+print("Nombre d'étudiants :", len(etudiants))
+print("Étudiants évalués :", len(moyennes))
+print("Étudiants admis :", admis)
+print("Étudiants ajournés :", ajournes)
+if len(moyennes) > 0:
+    total = 0
+    for m in moyennes:
+        total += m
+    print("Moyenne de la classe :", round(total / len(moyennes), 2))
+    print("Meilleure moyenne :", round(max(moyennes), 2))
+    print("Plus faible moyenne :", round(min(moyennes), 2))
+    print("Étudiants ayant une moyenne >= 15 :")
+    for e in etudiants:
+        if "moyenne" in e and e["moyenne"] >= 15:
+            print("-", e["prenom"], e["nom"], ":", round(e["moyenne"], 2))
+else:
+    print("Aucun étudiant évalué.")
+print("==================================")
+# ===== Partie
+#  2 : menu interactif (provisoire) =====
 choix = ""
 while choix != "7":
     print("========================================")
