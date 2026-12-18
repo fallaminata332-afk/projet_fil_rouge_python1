@@ -165,7 +165,9 @@ def statistiques_classe():
     else:
         print("Aucun étudiant évalué.")
     print("==================================")
-
+# ===== Partie 9 - Tâche 16 : fonction lambda =====
+moyenne_trois_notes = lambda a, b, c: (a + b + c) / 3
+print("Test de la lambda :", moyenne_trois_notes(15, 12, 16))
 
 # ===== Programme principal =====
 choix = ""
