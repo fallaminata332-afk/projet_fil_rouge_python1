@@ -25,3 +25,12 @@ Application console qui permet d'enregistrer des étudiants, de saisir leurs not
 
 ## Menu principal
 ![Menu](captures/menu.png)
+
+## Structure du projet (Partie 10)
+- `main.py` : programme principal
+- `menu.py` : affichage du menu
+- `etudiants.py` : gestion des étudiants
+- `notes.py` : notes, moyenne et bulletin
+- `statistiques.py` : statistiques de la classe
+
+![Modules](captures/modules.png)
